@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>风格预设对比 · 讲解视频</title>
+<!--
+  三套风格的同屏对比，不需要时间轴，双击即可打开。
+  按 1 / 2 / 3 切换。默认 A（终端深色），与 assets/starter 的 CONFIG.style 默认值一致。
+  配色表与令牌说明见 references/风格预设.md。
+-->
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:#20242b;overflow:hidden}
+  #stage{position:relative;width:1920px;height:1080px;transform-origin:top left}
+  .board{position:absolute;inset:0;overflow:hidden}
+
+  .frame{position:absolute;inset:0;padding:84px 72px 0;display:flex;flex-direction:column}
+  .kicker{font-size:22px;letter-spacing:5px}
+  .h1{font-size:74px;font-weight:700;line-height:1.14;margin-top:16px;letter-spacing:1px}
+  .sub{font-size:32px;margin-top:18px;letter-spacing:1px}
+  .body{display:flex;gap:44px;margin-top:52px}
+  .code{width:1030px;display:flex;flex-direction:column;overflow:hidden}
+  .code-hd{display:flex;justify-content:space-between;align-items:center;padding:16px 26px;
+    font-size:21px;letter-spacing:1px}
+  .code-bd{padding:18px 0 22px;font-family:Consolas,"Microsoft YaHei",monospace;
+    font-size:27px;line-height:1.58}
+  .ln{display:flex;gap:20px;padding:1px 26px}
+  .ln i{width:36px;text-align:right;font-style:normal;flex:0 0 36px}
+  .ln span{white-space:pre}
+  .fixes{flex:1;display:flex;flex-direction:column;gap:22px}
+  .fix{display:flex;gap:22px;padding:26px 28px}
+  .fix .n{flex:0 0 46px;height:46px;display:flex;align-items:center;justify-content:center;
+    font-size:23px;font-weight:600;margin-top:2px}
+  .fix b{display:block;font-size:35px;letter-spacing:.5px}
+  .fix p{margin-top:12px;font-size:27px;line-height:1.5}
+
+  /* ===== A · 终端深色（默认） ===== */
+  .a{background:radial-gradient(1200px 700px at 50% -10%,#12203a 0,rgba(10,13,19,0) 60%),#0a0d13;
+    color:#c9d1d9}
+  .a::before{content:"";position:absolute;inset:0;pointer-events:none;
+    background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),
+                     linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
+    background-size:48px 48px}
+  .a .kicker{color:#8a96a6}
+  .a .h1{color:#7ee787;text-shadow:0 0 70px rgba(126,231,135,.18)}
+  .a .sub{color:#9fb0c4}
+  .a .code{background:#0d1117;border:1px solid #1f2a3a;border-radius:14px}
+  .a .code-hd{border-bottom:1px solid #1f2a3a;color:#7d8899}
+  .a .code-hd .file{color:#8fb6e8}
+  .a .code-hd .meta{color:#7b8899}
+  .a .code-bd{color:#c9d1d9}
+  .a .ln i{color:#93a0b2}
+  .a .ln .kw{color:#58a6ff;font-weight:600}
+  .a .ln .cm{color:#93a0b2}
+  .a .ln.hl{background:rgba(126,231,135,.10);box-shadow:inset 3px 0 0 #7ee787}
+  .a .fix{background:rgba(15,21,32,.72);border:1px solid #243044;border-radius:14px}
+  .a .fix b{color:#e9f0f8}
+  .a .fix p{color:#8fa0b5}
+  .a .fix .n{background:#111d2e;border:1px solid #3d5a86;border-radius:50%;color:#8fb6e8}
+
+  /* ===== B · 浅色文档 ===== */
+  .b{background:#f7f5f0;color:#1f2328}
+  .b .kicker{color:#6f6759}
+  .b .h1{color:#141a20}
+  .b .sub{color:#4a5260}
+  .b .code{background:#fff;border:1px solid #e6e2d8;border-radius:12px;
+    box-shadow:0 8px 28px rgba(31,35,40,.06)}
+  .b .code-hd{background:#fbfaf6;border-bottom:1px solid #eeeae0;color:#6f6759}
+  .b .code-hd .file{color:#1a3fb0}
+  .b .code-hd .meta{color:#6f6759}
+  .b .code-bd{color:#24292f}
+  .b .ln i{color:#5c574c}
+  .b .ln .kw{color:#1a3fb0;font-weight:600}
+  .b .ln .cm{color:#5c574c}
+  .b .ln.hl{background:rgba(37,99,235,.07);box-shadow:inset 3px 0 0 #2563eb}
+  .b .fix{background:#fff;border:1px solid #e6e2d8;border-radius:12px}
+  .b .fix b{color:#141a20}
+  .b .fix p{color:#4a5260}
+  .b .fix .n{background:#eff4ff;border:1px solid #c7d8f7;border-radius:50%;color:#1a3fb0}
+
+  /* ===== C · 杂志排版 ===== */
+  .c{background:#fbfaf7;color:#141414}
+  .c .kicker{color:#9c1f18;letter-spacing:7px;font-weight:600}
+  .c .h1{font-family:SimSun,"Microsoft YaHei",serif;font-size:98px;letter-spacing:3px;margin-top:10px}
+  .c .sub{font-family:SimSun,"Microsoft YaHei",serif;font-size:34px;color:#434343;letter-spacing:2px}
+  .c .body{margin-top:46px}
+  .c .code{background:#141414;border-radius:6px}
+  .c .code-hd{color:#a8a8a8;border-bottom:1px solid #2e2e2e;font-size:20px}
+  .c .code-hd .file{color:#e8c07d}
+  .c .code-hd .meta{color:#a8a8a8}
+  .c .code-bd{color:#f2efe7}
+  .c .ln i{color:#a8a8a8}
+  .c .ln .kw{color:#e8c07d}
+  .c .ln .cm{color:#a8a8a8}
+  .c .ln.hl{background:rgba(232,192,125,.13);box-shadow:inset 3px 0 0 #9c1f18}
+  .c .fix{background:transparent;border:0;border-top:1px solid #d8d4c8;border-radius:0;padding:24px 0}
+  .c .fix:first-child{border-top:1px solid #141414}
+  .c .fix b{font-family:SimSun,"Microsoft YaHei",serif;color:#141414;font-size:36px}
+  .c .fix p{color:#4d4d4d;font-family:"Microsoft YaHei",sans-serif}
+  .c .fix .n{background:#9c1f18;color:#fff;border-radius:0}
+
+  #tabs{position:fixed;left:20px;bottom:18px;display:flex;gap:10px;z-index:50;
+    font-family:"Microsoft YaHei",sans-serif}
+  #tabs button{cursor:pointer;font-size:14px;padding:8px 14px;border-radius:999px;
+    border:1px solid #3a4150;background:#191e26;color:#c9d1d9}
+  #tabs button.on{background:#7ee787;color:#0a0d13;border-color:#7ee787;font-weight:600}
+  #hint{position:fixed;left:20px;bottom:58px;color:#8b96a5;font-size:13px;
+    font-family:"Microsoft YaHei",sans-serif}
+</style>
+</head>
+<body>
+<div id="hint">按 1 / 2 / 3 切换风格（同一屏内容，只对比视觉；默认 A）</div>
+<div id="tabs">
+  <button data-s="a" class="on">A · 终端深色（默认）</button>
+  <button data-s="b">B · 浅色文档</button>
+  <button data-s="c">C · 杂志排版</button>
+</div>
+<div id="stage">
+  <div class="board a" id="b-a"></div>
+  <div class="board b" id="b-b" hidden></div>
+  <div class="board c" id="b-c" hidden></div>
+</div>
+
+<script>
+(function(){
+  var L = [
+    ['1','<b class="kw">@Service</b>'],
+    ['2','<b class="kw">class</b> StockService {'],
+    ['3','    <b class="kw">public void</b> place() {'],
+    ['4','        checkStock();<span class="cm">          // this 调用，不经过代理</span>', true],
+    ['5','    }'],
+    ['6',''],
+    ['7','    <b class="kw">@Transactional</b>'],
+    ['8','    <b class="kw">public void</b> checkStock() {'],
+    ['9','        <span class="cm">// 写主表、写明细</span>'],
+    ['10','    }'],
+    ['11','}']
+  ];
+  var lines = L.map(function(l){
+    return '<div class="ln'+(l[2]?' hl':'')+'"><i>'+l[0]+'</i><span>'+l[1]+'</span></div>';
+  }).join('');
+
+  function fix(n,t,p){
+    return '<div class="fix"><span class="n">'+n+'</span><div><b>'+t+'</b><p>'+p+'</p></div></div>';
+  }
+
+  var html =
+    '<div class="frame">'+
+      '<div class="kicker">04 / 示例章节</div>'+
+      '<h1 class="h1">示例屏 · 代码 + 要点三栏</h1>'+
+      '<p class="sub">同一屏内容，只对比视觉语法</p>'+
+      '<div class="body">'+
+        '<div class="code">'+
+          '<div class="code-hd"><span class="file">StockService.java</span>'+
+          '<span class="meta">Spring 6.x · proxy 模式</span></div>'+
+          '<div class="code-bd">'+lines+'</div>'+
+        '</div>'+
+        '<div class="fixes">'+
+          fix(1,'拆到另一个 Bean','跨类调用才会走到代理，用注入的那个引用')+
+          fix(2,'注入自身','在类里注入自己，self.checkStock 调的是代理')+
+          fix(3,'取当前代理','打开 exposeProxy 开关，再取代理调用')+
+        '</div>'+
+      '</div>'+
+    '</div>';
+
+  ['a','b','c'].forEach(function(k){
+    document.getElementById('b-'+k).innerHTML = html;
+  });
+
+  function show(k){
+    ['a','b','c'].forEach(function(x){
+      document.getElementById('b-'+x).hidden = (x !== k);
+    });
+    document.querySelectorAll('#tabs button').forEach(function(b){
+      b.className = (b.dataset.s === k) ? 'on' : '';
+    });
+  }
+  document.querySelectorAll('#tabs button').forEach(function(b){
+    b.onclick = function(){ show(b.dataset.s); };
+  });
+  window.addEventListener('keydown', function(e){
+    if(e.key==='1') show('a');
+    if(e.key==='2') show('b');
+    if(e.key==='3') show('c');
+  });
+
+  function fit(){
+    var s = Math.min(window.innerWidth/1920, window.innerHeight/1080);
+    var st = document.getElementById('stage');
+    st.style.transform = 'scale('+s+')';
+    st.style.height = (1080*s)+'px';
+    st.style.width = (1920*s)+'px';
+  }
+  window.addEventListener('resize', fit);
+  fit();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+# explainer-video-maker 运行依赖（Python 包）
+# 安装：py -m pip install -r requirements.txt
+# 已验证版本：edge-tts 7.3.1 / playwright 1.65.0 / Pillow 12.1.1（Python 3.12）
+
+# 语音合成（配音 + 词边界字幕），需要联网
+edge-tts>=7.0.0
+
+# 无头浏览器，用于逐帧渲染与版式/动效校验
+playwright>=1.40.0
+
+# 抽帧、拼接触表图
+Pillow>=10.0.0
